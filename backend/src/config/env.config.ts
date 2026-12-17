@@ -468,6 +468,16 @@ const EnvSchema = z
     GIG_EXPIRY_SWEEP_MAX_GIGS: optionalPositiveInt().describe(
       'Cap on gigs to expire per sweep; continuing on next tick if more remain. Prevents monopolising a tick. Default unlimited.',
     ),
+
+    // Logging Configuration
+    LOG_LEVEL: z
+      .enum(['error', 'warn', 'log', 'debug', 'verbose'])
+      .optional()
+      .describe(
+        'Minimum log level to output (error|warn|log|debug|verbose). ' +
+          'Invalid values are rejected at startup to prevent silent debug logging in production. ' +
+          'Defaults to environment-appropriate level.',
+      ),
   })
   .superRefine((data, ctx) => {
     const issue = (path: string, message: string) =>
